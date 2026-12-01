@@ -636,6 +636,30 @@ def test_elevation() -> None:
 
 
 @pytest.mark.xdist_group(name="group0")
+def test_elevation_raster_single_node_chunk() -> None:
+    """Test raster elevations when a chunk of nodes contains only one node."""
+    raster = "tests/input_data/elevation1.tif"
+    x1, x2, y = -122.40611, -122.40583, 37.79528
+
+    # a graph with just one node
+    G = nx.MultiDiGraph(crs=ox.settings.default_crs)
+    G.add_node(1, x=x1, y=y)
+    G = ox.elevation.add_node_elevations_raster(G, raster, cpus=1)
+    assert G.nodes[1]["elevation"] == 28.0
+
+    # two nodes split across two cpus, so each chunk has one node
+    G = nx.MultiDiGraph(crs=ox.settings.default_crs)
+    G.add_node(1, x=x1, y=y)
+    G.add_node(2, x=x2, y=y)
+    G.add_edge(1, 2, length=10)
+    G1 = ox.elevation.add_node_elevations_raster(G.copy(), raster, cpus=1)
+    G2 = ox.elevation.add_node_elevations_raster(G.copy(), raster, cpus=2)
+    elevs1 = dict(G1.nodes(data="elevation"))
+    elevs2 = dict(G2.nodes(data="elevation"))
+    assert elevs1 == elevs2 == {1: 28.0, 2: 26.0}
+
+
+@pytest.mark.xdist_group(name="group0")
 def test_routing() -> None:
     """Test working with speed, travel time, and routing."""
     G = ox.graph_from_address(address=address, dist=500, dist_type="bbox", network_type="bike")
