@@ -1,15 +1,16 @@
 # Read these instructions carefully
 
-Before you proceed, review the contributing guidelines in the CONTRIBUTING.md file, especially the sections on project coding standards and tests. Then fill out the template below.
+Before you proceed, review the contributing guidelines in the CONTRIBUTING.md file. Then fill out the template below.
 
 ## Checklist
-- [ ] I have read the contributing guidelines and have run the pre-commit hooks and tests locally.
+- [ ] I have read and abided by the contributing guidelines.
+- [ ] I have opened an issue and discussed this proposal there first.
 - [ ] I have edited the changelog to reflect my changes.
-- [ ] If this is an enhancement, I have opened a feature proposal issue to discuss first.
+- [ ] I have run the pre-commit hooks and tests locally.
 
 ## Related issues
 
-Identify any issues related to this pull request, including bug reports if this is a fix, or feature proposals if this is an enhancement.
+Identify open issues related to this pull request, including bug reports if this is a fix, or feature proposals if this is an enhancement. Do not open a pull request without opening an issue and discussing it there first.
 
 ## Proposed changes
 
@@ -22,3 +23,7 @@ Provide a standalone example code snippet illustrating usage of this new functio
 ## Benchmarks
 
 If changing existing functionality, provide memory/runtime benchmarks to demonstrate any impacts on performance.
+
+## AI disclosure
+
+Explain how AI was used in the development of this proposal.
