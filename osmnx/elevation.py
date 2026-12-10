@@ -102,8 +102,7 @@ def _query_raster(
     """
     # must open raster file here: cannot pickle it to pass in multiprocessing
     with rasterio.open(filepath) as raster:
-        # take the band's column (not squeeze) so one node still yields 1-d
-        values = np.array(tuple(raster.sample(nodes.to_numpy(), band)), dtype=float)[:, 0]
+        values = np.array(tuple(raster.sample(nodes.to_numpy(), band)), dtype=float).ravel()
         values[values == raster.nodata] = np.nan
         return zip(nodes.index, values, strict=True)
 
