@@ -2,7 +2,7 @@
 
 ## TBD
 
-- fix add_node_elevations_raster raising a TypeError when a chunk of nodes contains only one node (#769)
+- fix add_node_elevations_raster raising a TypeError when a chunk contains only one node (#1423)
 
 ## 2.2.0 (2026-11-18)
 
