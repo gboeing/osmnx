@@ -128,8 +128,9 @@ def _retrieve_from_cache(url: str) -> dict[str, Any] | list[dict[str, Any]] | No
         # return cached response for this url if exists, otherwise return None
         cache_filepath = _check_cache(url)
         if cache_filepath is not None:
-            response_json: dict[str, Any] | list[dict[str, Any]]
-            response_json = json.loads(cache_filepath.read_text(encoding="utf-8"))
+            response_json: dict[str, Any] | list[dict[str, Any]] = json.loads(
+                cache_filepath.read_text(encoding="utf-8"),
+            )
             msg = f"Retrieved response from cache file {str(cache_filepath)!r}"
             utils.log(msg, lg.INFO)
             return response_json
